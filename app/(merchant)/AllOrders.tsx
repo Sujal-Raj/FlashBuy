@@ -7,15 +7,15 @@ type OrderStatus = "pending" | "shipped" | "delivered";
 type Product = {
   _id: string;
   name: string;
-  description: string;
-  category: string;
+  description?: string;
+  category?: string;
   price: number;
   stock: number;
 };
 
 type OrderItem = {
   _id: string;
-  product: Product;
+  product: Product | null;
   quantity: number;
 };
 
@@ -53,23 +53,30 @@ export default function AllOrders() {
   const fetchOrders = async () => {
     try {
       setLoading(true);
+
       const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/orders`, {
         cache: "no-store",
       });
 
       const data = await res.json();
+      console.log(data);
 
       if (!res.ok) {
         throw new Error(data?.message || "Failed to fetch orders");
       }
 
-      setOrders(data.orders || []);
+      const newOrders = Array.isArray(data.orders) ? data.orders : [];
+      setOrders(newOrders);
     } catch (error) {
       console.error(error);
     } finally {
       setLoading(false);
     }
   };
+
+  const getProductName = (item: OrderItem) => item.product?.name ?? "Deleted product";
+  const getProductPrice = (item: OrderItem) => item.product?.price ?? 0;
+  const getProductCategory = (item: OrderItem) => item.product?.category ?? "—";
 
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
@@ -85,7 +92,7 @@ export default function AllOrders() {
         order.address.city.toLowerCase().includes(query) ||
         order.address.state.toLowerCase().includes(query) ||
         order.items.some((item) =>
-          item.product.name.toLowerCase().includes(query)
+          item.product?.name?.toLowerCase().includes(query)
         );
 
       return matchesStatus && matchesSearch;
@@ -272,12 +279,15 @@ export default function AllOrders() {
                       <td className="px-6 py-5">
                         <div className="space-y-2">
                           {order.items.map((item) => (
-                            <div key={item._id} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-white/[0.03]">
+                            <div
+                              key={item._id}
+                              className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-white/[0.03]"
+                            >
                               <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
-                                {item.product.name}
+                                {getProductName(item)}
                               </p>
                               <p className="text-xs text-slate-500 dark:text-slate-400">
-                                Qty: {item.quantity} • ₹{item.product.price}
+                                Qty: {item.quantity} • ₹{getProductPrice(item)}
                               </p>
                             </div>
                           ))}
@@ -383,7 +393,11 @@ export default function AllOrders() {
                 </div>
 
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <InfoBlock label="Customer" value={order.address.name} subValue={order.address.phone} />
+                  <InfoBlock
+                    label="Customer"
+                    value={order.address.name}
+                    subValue={order.address.phone}
+                  />
                   <InfoBlock
                     label="Address"
                     value={`${order.address.city}, ${order.address.state}`}
@@ -402,10 +416,10 @@ export default function AllOrders() {
                         className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-white/[0.03]"
                       >
                         <p className="text-sm font-medium text-slate-900 dark:text-white">
-                          {item.product.name}
+                          {getProductName(item)}
                         </p>
                         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                          Qty: {item.quantity} • Category: {item.product.category} • ₹{item.product.price}
+                          Qty: {item.quantity} • Category: {getProductCategory(item)} • ₹{getProductPrice(item)}
                         </p>
                       </div>
                     ))}

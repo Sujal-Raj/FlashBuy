@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import styles from "./AuthPage.module.css";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 type Role = "user" | "merchant";
 type Tab = "register" | "login";
@@ -151,6 +152,7 @@ function OtpInput({
 // ─── Main Component ──────────────────────────────────────────────────────────
 
 export default function AuthPage() {
+      const router = useRouter();
   const [tab, setTab] = useState<Tab>("register");
   const [role, setRole] = useState<Role>("user");
   const [view, setView] = useState<ViewState>("form");
@@ -272,13 +274,18 @@ export default function AuthPage() {
       localStorage.setItem("userId", data.userId);
       localStorage.setItem("role", data.role!);
     }
-      setSuccessTitle("Welcome Back!");
-      setSuccessSub(
-        role === "merchant"
-          ? "Redirecting you to your merchant dashboard..."
-          : "Redirecting you to your account..."
-      );
-      setView("success");
+    //   setSuccessTitle("Welcome Back!");
+    //   setSuccessSub(
+    //     role === "merchant"
+    //       ? "Redirecting you to your merchant dashboard..."
+    //       : "Redirecting you to your account..."
+    //   );
+    //   setView("success");
+     if (role === "merchant") {
+        router.push("/merchantDashboard");
+      } else {
+        router.push("/");
+      }
       // Router push can go here: router.push('/dashboard')
     } catch (err: unknown) {
       setLoginError(err instanceof Error ? err.message : "Invalid credentials.");
@@ -305,6 +312,7 @@ export default function AuthPage() {
       <div className={styles.wrap}>
 
         {/* Brand */}
+        <Link href={"/"}>       
         <div className={styles.brand}>
           <div className={styles.brandLogo}>
             <div className={styles.brandIcon}>
@@ -318,6 +326,7 @@ export default function AuthPage() {
           </div>
           <div className={styles.brandSub}>Your ecommerce growth platform</div>
         </div>
+        </Link>
 
         <div className={styles.card}>
 
