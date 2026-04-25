@@ -65,7 +65,7 @@ export default function CartPage() {
       setLoading(true);
       setError("");
 
-      const res = await fetch(`http://localhost:3000/api/cart?userId=${activeUserId}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/cart?userId=${activeUserId}`, {
         cache: "no-store",
       });
 
@@ -100,7 +100,7 @@ export default function CartPage() {
       setError("");
       setSuccess("");
 
-      const res = await fetch("http://localhost:3000/api/cart/update", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/cart/update`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -138,7 +138,7 @@ export default function CartPage() {
       setError("");
       setSuccess("");
 
-      const res = await fetch("http://localhost:3000/api/cart/remove", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/cart/remove`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
@@ -222,7 +222,7 @@ export default function CartPage() {
         },
       };
 
-      const res = await fetch("http://localhost:3000/api/orders/create", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/orders/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

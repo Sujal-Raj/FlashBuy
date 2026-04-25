@@ -42,7 +42,7 @@ export default function ProductCard({
         throw new Error("Please login first");
       }
 
-      const res = await fetch("http://localhost:3000/api/cart/add", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/cart/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

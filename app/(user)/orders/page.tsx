@@ -69,7 +69,7 @@ export default function OrdersPage() {
         setError("");
 
         const res = await fetch(
-          `http://localhost:3000/api/orders?userId=${userId}`,
+          `${process.env.NEXT_PUBLIC_BASE_URL}/api/orders?userId=${userId}`,
           {
             cache: "no-store",
           }

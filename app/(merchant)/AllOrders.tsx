@@ -53,7 +53,7 @@ export default function AllOrders() {
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:3000/api/orders", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/orders`, {
         cache: "no-store",
       });
 
@@ -96,7 +96,7 @@ export default function AllOrders() {
     try {
       setUpdatingId(orderId);
 
-      const res = await fetch(`http://localhost:3000/api/orders/${orderId}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/orders/${orderId}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
