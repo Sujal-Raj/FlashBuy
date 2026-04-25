@@ -2,15 +2,20 @@
 import { connectDB } from "@/db/db";
 import User from "@/models/user.model";
 import { sendOTP } from "@/lib/mail";
+import merchantModel from "@/models/merchant.model";
 
 export async function POST(req: Request) {
   await connectDB();
 
-  const { email, password } = await req.json();
+  const { email, password,role } = await req.json();
+//   console.log(role)
+
 
   const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
-  const user = await User.create({
+    const Model = role === "merchant" ? merchantModel : User;
+  
+  const user = await Model.create({
     email,
     password,
     otp,
