@@ -48,6 +48,7 @@ export default function Navbar() {
     { label: "Products", href: "/products" },
     { label: "Dashboard", href: "/merchant" },
     { label: "Cart", href: "/cart" },
+    { label: "Orders", href: "/orders" },
   ];
 
   return (

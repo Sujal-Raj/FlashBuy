@@ -4,8 +4,9 @@ import { useState } from "react";
 import Dashboard from "../Dashboard";
 import AddProduct from "../AddProduct";
 import ProductsPage from "../ProductsPage";
+import AllOrders from "../AllOrders";
 
-export type NavItem = "dashboard" | "products" | "all-products";
+export type NavItem = "dashboard" | "products" | "all-products"|"all-orders";
 
 export default function MerchantLayout() {
   const [active, setActive] = useState<NavItem>("dashboard");
@@ -38,6 +39,17 @@ export default function MerchantLayout() {
     {
       id: "all-products" as NavItem,
       label: "All Products",
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M12 11v6M9 14h6" />
+        </svg>
+      ),
+    },
+    {
+      id: "all-orders" as NavItem,
+      label: "All Orders",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
@@ -181,6 +193,7 @@ export default function MerchantLayout() {
           {active === "dashboard" && <Dashboard onNavigate={navigate} />}
           {active === "products" && <AddProduct />}
           {active === "all-products" && <ProductsPage onNavigate={navigate}/>}
+          {active === "all-orders" && <AllOrders/>}
         </main>
       </div>
     </div>
