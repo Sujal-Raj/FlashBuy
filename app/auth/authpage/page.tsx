@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import styles from "./AuthPage.module.css";
+import Link from "next/link";
 
 type Role = "user" | "merchant";
 type Tab = "register" | "login";
@@ -266,7 +267,11 @@ export default function AuthPage() {
 
     setLoginLoading(true);
     try {
-      await apiLogin(loginEmail, loginPass, role);
+      const data = await apiLogin(loginEmail, loginPass, role);
+       if (typeof window !== "undefined" && data?.userId) {
+      localStorage.setItem("userId", data.userId);
+      localStorage.setItem("role", data.role!);
+    }
       setSuccessTitle("Welcome Back!");
       setSuccessSub(
         role === "merchant"
@@ -325,9 +330,11 @@ export default function AuthPage() {
               </div>
               <h2 className={styles.successTitle}>{successTitle}</h2>
               <p className={styles.successSub}>{successSub}</p>
+              <Link href={"/"}>
               <button className={styles.btnPrimary} onClick={resetAll} style={{ maxWidth: 200, margin: "1.5rem auto 0", display: "block" }}>
                 Go to Dashboard →
               </button>
+              </Link>
             </div>
           ) : (
             <>

@@ -8,12 +8,15 @@ export async function POST(req: Request) {
   await connectDB();
 
   const { email, password, role } = await req.json();
+//   console.log(email,password,role)
 
   const Model = role === "merchant" ? Merchant : User;
 
   const user = await Model.findOne({ email });
+//   console.log(user)
 
   if (!user) return Response.json({ error: "Not found" });
+  console.log(password,user.password);
 
   const isMatch = await comparePassword(password, user.password);
 
@@ -24,7 +27,8 @@ export async function POST(req: Request) {
   const res = Response.json({ 
     message: "Logged in",
     userId: user._id.toString(),
-    role 
+    role ,
+    token
   });
 
 //   localStorage.setItem("userId", user._id.toString());

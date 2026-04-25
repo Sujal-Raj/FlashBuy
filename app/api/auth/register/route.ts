@@ -3,12 +3,17 @@ import { connectDB } from "@/db/db";
 import User from "@/models/user.model";
 import { sendOTP } from "@/lib/mail";
 import merchantModel from "@/models/merchant.model";
+import { hashPassword } from "@/lib/auth";
+import bcrypt from "bcryptjs";
 
 export async function POST(req: Request) {
   await connectDB();
 
   const { email, password,role } = await req.json();
 //   console.log(role)
+
+// const hashedPassword = hashPassword(password);
+const hashedPassword = await bcrypt.hash(password,10);
 
 
   const otp = Math.floor(100000 + Math.random() * 900000).toString();
@@ -17,7 +22,7 @@ export async function POST(req: Request) {
   
   const user = await Model.create({
     email,
-    password,
+    password:hashedPassword,
     otp,
     otpExpiry: new Date(Date.now() + 10 * 60 * 1000),
   });

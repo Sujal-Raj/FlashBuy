@@ -23,8 +23,6 @@ export default function ProductsPage() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        // console.log(process.env.NEXT_PUBLIC_BASE_URL)
-        // const res = await fetch("/api/products");
         const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/products`);
         console.log(res)
         const data = await res.json();

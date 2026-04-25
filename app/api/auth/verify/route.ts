@@ -8,12 +8,12 @@ export async function POST(req: Request) {
   await connectDB();
 
   const { email, otp, role } = await req.json();
-//   console.log(role)
+  console.log(role)
 
   const Model = role === "merchant" ? Merchant : User;
 
   const user = await Model.findOne({ email });
-//   console.log(user)
+  console.log(user)
 
 //   if (!user || user.otp !== otp)
 //     return Response.json({ error: "Invalid OTP" });

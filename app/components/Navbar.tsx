@@ -47,6 +47,7 @@ export default function Navbar() {
     { label: "Home", href: "/" },
     { label: "Products", href: "/products" },
     { label: "Dashboard", href: "/merchant" },
+    { label: "Cart", href: "/cart" },
   ];
 
   return (
@@ -171,6 +172,12 @@ export default function Navbar() {
                     className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
                   >
                     Products
+                  </Link>
+                  <Link
+                    href="/auth/authpage"
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
+                  >
+                    Login
                   </Link>
                   <button
                     onClick={handleLogout}
